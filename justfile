@@ -5,3 +5,6 @@ default:
 
 start:
     uv run uvicorn yet_another_test.asgi:application
+
+migrate:
+    uv run python3 ./src/manage.py migrate
