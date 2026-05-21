@@ -1,0 +1,21 @@
+[project]
+name = "yet_another_test"
+version = "0.1.0"
+description = "Test task for my application for a job"
+readme = "README.md"
+authors = [
+    { name = "LiGM-GH", email = "lipkin.grisha@mail.ru" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.0.5",
+    "psycopg[binary]>=3.3.4",
+    "uvicorn>=0.47.0",
+]
+
+[project.scripts]
+yet_another_test = "yet_another_test.asgi:application"
+
+[build-system]
+requires = ["uv_build>=0.11.5,<0.12.0"]
+build-backend = "uv_build"
