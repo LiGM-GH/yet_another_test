@@ -7,9 +7,9 @@
     <div>
         <h1>
             You are logged in. But you can
-            <form action="{% url 'logout' %}" method="POST">
+            <form class="logout-form" action="{% url 'logout' %}" method="POST">
                 {% csrf_token %}
-                 <button type="submit">be mysterious again</button>
+                <button type="submit">be mysterious again</button>
             </form>
         </h1>
     </div>

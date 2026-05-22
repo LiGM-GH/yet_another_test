@@ -105,3 +105,18 @@ a:hover {
 .auth-button {
   margin: 10px;
 }
+
+.logout-form {
+  display: inline;
+}
+
+.logout-form button {
+  border: none;
+  font: inherit;
+  background: transparent;
+  text-decoration: underline;
+  color: var(--ld-link);
+}
+.logout-form button:hover {
+  color: var(--ld-link-hover);
+}
