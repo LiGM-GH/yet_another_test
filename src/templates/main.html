@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<body>
+    {% if user.is_authenticated %}
+    <div>
+        <h1>
+            You are logged in. But you can
+            <form action="{% url 'logout' %}" method="POST">
+                {% csrf_token %}
+                 <button type="submit">be mysterious again</button>
+            </form>
+        </h1>
+    </div>
+    {% else %}
+    <div>
+        <h1>
+            You are logged out. But you can
+            <a href="{% url 'login' %}">be redeemed</a>
+        </h1>
+    </div>
+    {% endif %}
+    
+</body>
+
+{% endblock %}

@@ -6,15 +6,12 @@
     <title></title>
     {% load static %}
     <link href="{% static 'main.css' %}" rel="stylesheet" />
+    <script src="{% static 'main.js' %}"></script>
+    {% block headers %}
+    {% endblock %}
   </head>
-
   <body>
-    <div class="auth-form">
-      <h1>Authentication</h1>
-      <form>
-        <input type="text" />
-        <input type="text" />
-      </form>
-    </div>
+    {% block content %}
+    {% endblock %}
   </body>
 </html>
