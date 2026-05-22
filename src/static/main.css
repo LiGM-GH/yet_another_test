@@ -8,6 +8,7 @@
   --charcoal: #343c47;
   --orange: #f84d1a;
   --dark-gray: #333333;
+  --light-gray: #e6e6e6;
 
   --corners: 24px 0;
   --corners-sm: 10px 0;
@@ -15,6 +16,7 @@
 
   --base-font-size: 1rem;
 
+  --background-lighter: light-dark(var(--light-gray), var(--light-gray));
   --ld-bkgd: light-dark(var(--gray), var(--charcoal));
   --ld-text: light-dark(var(--onyx), var(--white));
   --ld-link: light-dark(var(--windsurfing), var(--orange));
@@ -53,8 +55,6 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
-  display: grid;
-  place-content: center;
 }
 
 .wrapper {
@@ -111,12 +111,45 @@ a:hover {
 }
 
 .logout-form button {
+  word-wrap: break-word;
   border: none;
   font: inherit;
   background: transparent;
   text-decoration: underline;
   color: var(--ld-link);
 }
-.logout-form button:hover {
+
+.inline-button {
   color: var(--ld-link-hover);
+  display: auto;
+}
+
+.centered-parent {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-content: center;
+}
+
+.user-land {
+  margin: auto;
+  width: 90%;
+  height: 100%;
+  display: grid;
+}
+
+#parkings-table {
+  background-color: var(--background-lighter);
+  overflow-y: scroll;
+  display: grid;
+  grid-auto-flow: row;
+  height: 100%;
+}
+
+tr {
+  display: grid;
+  grid-auto-flow: column;
+  align-content: space-evenly;
 }

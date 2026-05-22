@@ -1,27 +1,44 @@
 {% extends "base.html" %}
 
-{% block content %}
+<!-- content -->
 
-<body>
-    {% if user.is_authenticated %}
-    <div>
-        <h1>
-            You are logged in. But you can
-            <form class="logout-form" action="{% url 'logout' %}" method="POST">
-                {% csrf_token %}
-                <button type="submit">be mysterious again</button>
-            </form>
-        </h1>
-    </div>
-    {% else %}
-    <div>
-        <h1>
-            You are logged out. But you can
-            <a href="{% url 'login' %}">be redeemed</a>
-        </h1>
-    </div>
-    {% endif %}
-    
-</body>
+{% block content %} {% if user.is_authenticated %}
+<div class="user-land">
+  <h1>
+    You are logged in. But you can
+    <form class="logout-form" action="{% url 'logout' %}" method="POST">
+      {% csrf_token %}
+      <button class="inline-button" type="submit">be mysterious again</button>
+      {% load static %}
+    </form>
+  </h1>
+  <table id="parkings-table">
+    {% for parking in parkings %}
+    <tr>
+      <td>{{ parking.creation_date }}</td>
+      <td>{{ parking.city }}</td>
+      <td>{{ parking.address }}</td>
+      <td>{{ parking.guarded }}</td>
+      <td>
+        <form action="{% url 'parkings' %}">
+          <button class="inline-button" type="submit">
+            <img
+              src="{% static 'edit_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg' %}"
+              alt=""
+            />
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% else %}
+<div class="centered-parent">
+  <h1>
+    You are logged out. But you can
+    <a href="{% url 'login' %}">be redeemed</a>
+  </h1>
+</div>
 
-{% endblock %}
+{% endif %} {% endblock %}

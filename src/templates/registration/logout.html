@@ -1,8 +1,10 @@
 {% extends "base.html" %} {% block content %}
 
-<div class="auth-form-container">
-  <h1>Logged out</h1>
-  <a href="{% url 'login'%}">Click here to login again.</a>
+<div class="centered-parent">
+  <div class="auth-form-container">
+    <h1>Logged out</h1>
+    <a href="{% url 'login'%}">Click here to login again.</a>
+  </div>
 </div>
 
 {% endblock %}
