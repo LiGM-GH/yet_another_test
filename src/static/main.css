@@ -16,6 +16,9 @@
 
   --base-font-size: 1rem;
 
+  --header-background: antiquewhite;
+  --tablerow-background: antiquewhite;
+
   --background-lighter: light-dark(var(--light-gray), var(--light-gray));
   --ld-bkgd: light-dark(var(--gray), var(--charcoal));
   --ld-text: light-dark(var(--onyx), var(--white));
@@ -134,8 +137,7 @@ a:hover {
 }
 
 .user-land {
-  margin: auto;
-  width: 90%;
+  width: 100%;
   height: 100%;
   display: grid;
 }
@@ -145,11 +147,20 @@ a:hover {
   overflow-y: scroll;
   display: grid;
   grid-auto-flow: row;
-  height: 100%;
+  margin: 20px;
+}
+
+.header {
+  background-color: var(--header-background);
+  padding: 20px;
 }
 
 tr {
   display: grid;
+  background-color: var(--tablerow-background);
   grid-auto-flow: column;
-  align-content: space-evenly;
+  margin: 10px;
+  padding: 10px;
+  align-items: center;
+  justify-content: space-between;
 }

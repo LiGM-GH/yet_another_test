@@ -4,7 +4,7 @@
 
 {% block content %} {% if user.is_authenticated %}
 <div class="user-land">
-  <h1>
+  <h1 class="header">
     You are logged in. But you can
     <form class="logout-form" action="{% url 'logout' %}" method="POST">
       {% csrf_token %}
