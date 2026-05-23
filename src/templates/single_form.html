@@ -1,0 +1,24 @@
+<div class="dialog-inner">
+  <form class="parking-form" method="post">
+    <div>{% csrf_token %}</div>
+    <div> {{ parking.city.label }}          {{ parking.city }}                                                  </div>
+    <div> {{ parking.address.label }}       {{ parking.address }}                                               </div>
+    <div> {{ parking.guarded.label }}       {{ parking.guarded }}                                               </div>
+    <div> {{ parking.responsible.label }}   {{ parking.responsible }}                                           </div>
+    <div> {{ parking.available_mon_start.label }} {{ parking.available_mon_start }} - {{ parking.available_mon_end }} </div>
+    <div> {{ parking.available_tue_start.label }} {{ parking.available_tue_start }} - {{ parking.available_tue_end }} </div>
+    <div> {{ parking.available_wed_start.label }} {{ parking.available_wed_start }} - {{ parking.available_wed_end }} </div>
+    <div> {{ parking.available_thu_start.label }} {{ parking.available_thu_start }} - {{ parking.available_thu_end }} </div>
+    <div> {{ parking.available_fri_start.label }} {{ parking.available_fri_start }} - {{ parking.available_fri_end }} </div>
+    <div> {{ parking.available_sat_start.label }} {{ parking.available_sat_start }} - {{ parking.available_sat_end }} </div>
+    <div> {{ parking.available_sun_start.label }} {{ parking.available_sun_start }} - {{ parking.available_sun_end }} </div>
+    <input type="submit"/>
+  </form>
+  <button
+    id="close-button"
+    command="close"
+    commandfor="parking-dialog"
+  >
+  Close
+  </button>
+</div>

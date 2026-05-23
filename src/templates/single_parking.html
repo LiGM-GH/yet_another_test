@@ -1,0 +1,90 @@
+{% load static %}
+<tr id="parkings-row:{{parking.id}}">
+  <td data-name="creation_date" data-type="date">{{ parking.creation_date|date:"Y-m-d" }}</td>
+  <td data-name="city" data-type="string">{{ parking.city }}</td>
+  <td data-name="address" data-type="string">{{ parking.address }}</td>
+  <td data-name="guarded" data-type="bool">
+    {% if parking.guarded %} V {% else %} X {% endif %}
+  </td>
+  <td data-name="responsible" data-type="string">{{ parking.responsible }}</td>
+  <td data-name="available_mon_start available_mon_end" data-type="time,time">
+    {% if parking.available_mon_start|date:"H:i" %} 
+    {{ parking.available_mon_start|date:"H:i" }} - 
+    {{ parking.available_mon_end|date:"H:i" }}
+    {% endif %}
+  </td>
+  <td data-name="available_tue_start available_tue_end" data-type="time,time">
+    {% if parking.available_tue_start|date:"H:i" %} 
+    {{ parking.available_tue_start|date:"H:i" }} - 
+    {{ parking.available_tue_end|date:"H:i" }}
+    {% endif %}
+  </td>
+  <td data-name="available_wed_start available_wed_end" data-type="time,time">
+    {% if parking.available_wed_start|date:"H:i" %} 
+    {{ parking.available_wed_start|date:"H:i" }} - 
+    {{ parking.available_wed_end|date:"H:i" }}
+    {% endif %}
+  </td>
+  <td data-name="available_thu_start available_thu_end" data-type="time,time">
+    {% if parking.available_thu_start|date:"H:i" %} 
+    {{ parking.available_thu_start|date:"H:i" }} - 
+    {{ parking.available_thu_end|date:"H:i" }}
+    {% endif %}
+  </td>
+  <td data-name="available_fri_start available_fri_end" data-type="time,time">
+    {% if parking.available_fri_start|date:"H:i" %} 
+    {{ parking.available_fri_start|date:"H:i" }} - 
+    {{ parking.available_fri_end|date:"H:i" }}
+    {% endif %}
+  </td>
+  <td data-name="available_sat_start available_sat_end" data-type="time,time">
+    {% if parking.available_sat_start|date:"H:i" %} 
+    {{ parking.available_sat_start|date:"H:i" }} - 
+    {{ parking.available_sat_end|date:"H:i" }}
+    {% endif %}
+  </td>
+  <td data-name="available_sun_start available_sun_end" data-type="time,time">
+    {% if parking.available_sun_start|date:"H:i" %}
+    {{ parking.available_sun_start|date:"H:i" }} -
+    {{ parking.available_sun_end|date:"H:i" }}
+    {% endif %}
+  </td>
+  <td data-name="" data-type="button" data-action="edit">
+    <form
+      id="parkings-edit:{{parking.id}}"
+      action="{% url 'parkings_update' id=parking.id %}"
+      method="GET"
+    >
+      {% csrf_token %}
+      <button
+        onclick="parkings_edit({{parking.id}})"
+        class="inline-button"
+        type="button"
+      >
+        <img
+          src="{% static 'edit_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg' %}"
+          alt="edit"
+        />
+      </button>
+    </form>
+  </td>
+  <td data-name="" data-type="button" data-action="delete">
+    <form
+      id="parkings-delete:{{parking.id}}"
+      action="{% url 'parkings_delete' id=parking.id %}"
+      method="POST"
+    >
+      {% csrf_token %}
+      <button
+        onclick="parkings_delete({{parking.id}})"
+        class="inline-button"
+        type="button"
+      >
+        <img
+          src="{% static 'delete_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg' %}"
+          alt="delete"
+        />
+      </button>
+    </form>
+  </td>
+</tr>

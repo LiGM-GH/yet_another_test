@@ -12,26 +12,44 @@
       {% load static %}
     </form>
   </h1>
-  <table id="parkings-table">
-    {% for parking in parkings %}
-    <tr>
-      <td>{{ parking.creation_date }}</td>
-      <td>{{ parking.city }}</td>
-      <td>{{ parking.address }}</td>
-      <td>{{ parking.guarded }}</td>
-      <td>
-        <form action="{% url 'parkings' %}">
-          <button class="inline-button" type="submit">
-            <img
-              src="{% static 'edit_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg' %}"
-              alt=""
-            />
-          </button>
-        </form>
-      </td>
-    </tr>
-    {% endfor %}
-  </table>
+
+  <form id="parking-create-form" action="{% url 'parkings_create' %}">
+    <button type="button" onclick="parkings_create()">
+      <img src="{% static 'twotone_add_black_48.png' %}"></img>
+    </button>
+  </form>
+
+  <div class="table-container">
+    <table id="parkings-table">
+      <thead>
+        <tr>
+          <th scope="column">Добавлена</th>
+          <th scope="column">Город</th>
+          <th scope="column">Адрес</th>
+          <th scope="column">Охраняемая</th>
+          <th scope="column">Ответственный</th>
+          <th scope="column">Пн</th>
+          <th scope="column">Вт</th>
+          <th scope="column">Ср</th>
+          <th scope="column">Чт</th>
+          <th scope="column">Пт</th>
+          <th scope="column">Сб</th>
+          <th scope="column">Вс</th>
+          <th scope="column">Изменить</th>
+          <th scope="column">Удалить</th>
+        </tr>
+      </thead>
+
+      <dialog id="parking-dialog">
+      </dialog>
+
+      <tbody>
+        {% for parking in parkings %}
+        {% include "single_parking.html" with parking=parking %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 {% else %}
 <div class="centered-parent">

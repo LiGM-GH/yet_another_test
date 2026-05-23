@@ -136,31 +136,46 @@ a:hover {
   place-content: center;
 }
 
+.header {
+  background-color: var(--header-background);
+  margin: 10px;
+  padding: 10px;
+  border-radius: var(--corners);
+}
+
 .user-land {
   width: 100%;
   height: 100%;
   display: grid;
 }
 
-#parkings-table {
-  background-color: var(--background-lighter);
-  overflow-y: scroll;
+.table-container {
+  border-radius: var(--corners);
   display: grid;
   grid-auto-flow: row;
-  margin: 20px;
-}
-
-.header {
-  background-color: var(--header-background);
-  padding: 20px;
-}
-
-tr {
-  display: grid;
-  background-color: var(--tablerow-background);
-  grid-auto-flow: column;
+  overflow-y: scroll;
   margin: 10px;
+}
+
+#parkings-table {
+  background-color: var(--background-lighter);
+  table-layout: auto;
+  width: 100%;
+}
+
+#parkings-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+#parkings-table th, #parkings-table td {
+  background-color: var(--tablerow-background);
   padding: 10px;
-  align-items: center;
-  justify-content: space-between;
+  text-align: center;
+  /* display: grid;                  */
+  /* grid-auto-flow: column;         */
+  /* grid-template-columns: subgrid; */
+  /* align-items: center;            */
+  /* justify-content: space-between; */
 }
