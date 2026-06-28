@@ -22,6 +22,9 @@
     "@babel/preset-env": "^7.29.7",
     "@babel/preset-react": "^7.29.7",
     "babel-loader": "^9.2.1",
+    "prop-types": "^15.8.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
     "webpack": "^5.108.1",
     "webpack-cli": "^6.0.1"
   }
