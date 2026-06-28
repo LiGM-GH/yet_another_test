@@ -7,7 +7,9 @@
     "url": "https://github.com/LiGM-GH/yet_another_test/issues"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev":  "webpack --mode development ./src/frontend/src/index.js --output-path ./src/frontend/static/frontend",
+    "build": "webpack --mode production ./src/frontend/src/index.js --output-path ./src/frontend/static/frontend"
   },
   "repository": {
     "type": "git",
@@ -15,7 +17,7 @@
   },
   "license": "ISC",
   "author": "",
-  "type": "commonjs",
+  "type": "module",
   "main": "src/frontend/src/index.js",
   "dependencies": {
     "@babel/core": "^7.29.7",

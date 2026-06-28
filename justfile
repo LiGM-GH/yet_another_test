@@ -4,6 +4,7 @@ default:
     just --list --list-submodules
 
 run:
+    npm run dev
     cd {{ justfile_dir() }}
     rm -r ./served/static/
     mkdir ./served/static/

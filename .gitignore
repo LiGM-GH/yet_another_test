@@ -8,6 +8,8 @@ dist/
 wheels/
 *.egg-info
 
+**/static/*
+
 # Virtual environments
 .venv
 task.*

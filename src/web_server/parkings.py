@@ -42,8 +42,8 @@ def update_parking(request: HttpRequest, id):
         return render(request, "single_form.html", {"parking": form, "id": id})
 
     error(f"{request.POST = }")
-    form = ParkingForm(request.POST)
-    form.instance.guarded = False
+    parking = get_object_or_404(Parking, id=id)
+    form = ParkingForm(request.POST, instance=parking)
     if form.is_valid():
         model = form.save()
 
