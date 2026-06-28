@@ -18,6 +18,10 @@
   "type": "commonjs",
   "main": "src/frontend/src/index.js",
   "dependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "@babel/preset-react": "^7.29.7",
+    "babel-loader": "^9.2.1",
     "webpack": "^5.108.1",
     "webpack-cli": "^6.0.1"
   }
