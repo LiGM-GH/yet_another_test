@@ -9,6 +9,8 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "django>=6.0.5",
+    "django-stubs>=6.0.6",
+    "djangorestframework>=3.17.1",
     "psycopg[binary]>=3.3.4",
     "uvicorn>=0.47.0",
 ]
